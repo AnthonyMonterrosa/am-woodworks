@@ -1,0 +1,22 @@
+{$SITE_DOMAIN:http://localhost} {
+  encode zstd gzip
+  handle /api/* {
+    reverse_proxy api:8080 {
+      header_up X-Client-IP {remote_host}
+    }
+  }
+  handle /hubs/* {
+    reverse_proxy api:8080 {
+      header_up X-Client-IP {remote_host}
+    }
+  }
+  handle {
+    root * /srv
+    file_server
+  }
+  header {
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    X-Frame-Options "DENY"
+  }
+}

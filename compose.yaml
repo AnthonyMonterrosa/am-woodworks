@@ -1,0 +1,61 @@
+name: am-woodworks
+services:
+  web:
+    build:
+      context: .
+      args:
+        PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost}
+        PUBLIC_API_BASE_URL: ""
+        PUBLIC_CONTACT_EMAIL: ${PUBLIC_CONTACT_EMAIL:-}
+        PUBLIC_CONTACT_PHONE: ${PUBLIC_CONTACT_PHONE:-}
+        PUBLIC_MAILING_ADDRESS: ${PUBLIC_MAILING_ADDRESS:-}
+    restart: unless-stopped
+    ports:
+      - "${WEB_HTTP_PORT:-8088}:80"
+      - "${WEB_HTTPS_PORT:-8443}:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-http://localhost}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+  api:
+    build: ./server/AmWoodworks.Api
+    restart: unless-stopped
+    environment:
+      DATA_PATH: /tmp/am-woodworks
+      TRUST_CADDY_CLIENT_IP: "true"
+      RUN_MIGRATIONS_ON_START: "true"
+      INCIDENT_JOURNAL_ENABLED: "false"
+      ConnectionStrings__Contacts: "Host=db;Port=5432;Database=${POSTGRES_DB:-amwoodworks};Username=${POSTGRES_USER:-amwoodworks};Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+    expose:
+      - "8080"
+    ports:
+      # Vite local development proxy (not required for Caddy itself).
+      - "127.0.0.1:${API_LOCAL_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-amwoodworks}
+      POSTGRES_USER: ${POSTGRES_USER:-amwoodworks}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:

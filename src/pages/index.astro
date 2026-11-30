@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroCarousel from '../components/HeroCarousel';
+---
+<Base title="AM Woodworks" description="AM Woodworks designs and produces furniture and wood products, including custom projects and items available for sale.">
+  <HeroCarousel client:load />
+  <div class="study-note"><span class="container">Featured visuals are design-study renderings. Finished-work photographs can be added as your portfolio grows.</span></div>
+  <section class="home-intro container">
+    <div><span class="eyebrow">OUR WORK</span><h2>Furniture and woodwork,<br/><em>made with care.</em></h2></div>
+    <div class="home-intro-copy"><p>AM Woodworks designs and builds furniture and smaller wood products with attention to material selection, joinery, and finishing. Browse the work or contact us to discuss a custom project.</p><a class="text-link" href="/contact/">Discuss a project <span aria-hidden="true">↗</span></a></div>
+  </section>
+  <section class="home-paths">
+    <div class="container path-grid">
+      <a href="/products-for-sale/" class="path-card">
+        <span>01 / AVAILABLE WORK</span><strong>Products<br/>for sale.</strong><small>Browse pieces currently available <span aria-hidden="true">↗</span></small>
+      </a>
+      <a href="/previous-products/" class="path-card">
+        <span>02 / PREVIOUS WORK</span><strong>Completed<br/>projects.</strong><small>View past projects and sold pieces <span aria-hidden="true">↗</span></small>
+      </a>
+    </div>
+  </section>
+</Base>

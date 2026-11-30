@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Catalog from '../components/Catalog';
+---
+<Base title="Previous Products" description="Browse the archive of sold and completed furniture and custom woodworking by AM Woodworks.">
+  <section class="inner-hero catalog-heading container"><p class="eyebrow dark">THE WORK ARCHIVE</p><h1>Previous<br/><em>work.</em></h1><p>A record of completed and sold pieces. Explore materials, proportions, and details for inspiration for your own commission.</p></section>
+  <section class="container catalog-wrap"><Catalog client:load status="sold" /></section>
+</Base>

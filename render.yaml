@@ -1,0 +1,70 @@
+# Deploy SECOND, after the Pocket Shop Blueprint and CREATE DATABASE amwoodworks;
+# Own frontend + own ASP.NET Core API, with a DISTINCT LOGICAL DB on the shared pocket-shop-db
+# Render PostgreSQL INSTANCE. This Blueprint intentionally DOES NOT create a database instance.
+# At first deploy, set DATABASE_URL to the Pocket Shop DB's INTERNAL connection URL, replacing
+# only its final /pocketshop path with /amwoodworks. Keep this secret out of Git.
+# See DEPLOY_GITHUB_RENDER.md. The shared database resource is managed ONLY by Pocket Shop.
+services:
+  - type: web
+    name: am-woodworks-web
+    runtime: static
+    buildCommand: npm ci --no-audit --no-fund && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: PUBLIC_SITE_URL
+        value: https://am-woodworks-web.onrender.com
+      - key: PUBLIC_API_BASE_URL
+        value: https://am-woodworks-api.onrender.com
+      - key: PUBLIC_CONTACT_EMAIL
+        value: ""
+      - key: PUBLIC_CONTACT_PHONE
+        value: ""
+      - key: PUBLIC_MAILING_ADDRESS
+        value: ""
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=()"
+
+  - type: web
+    name: am-woodworks-api
+    runtime: docker
+    plan: 0.5c-512mb
+    region: ohio
+    numInstances: 1
+    dockerfilePath: ./server/AmWoodworks.Api/Dockerfile
+    dockerContext: ./server/AmWoodworks.Api
+    healthCheckPath: /api/health
+    preDeployCommand: dotnet AmWoodworks.Api.dll --migrate-only
+    envVars:
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:10000
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: DATA_PATH
+        value: /tmp/am-woodworks
+      - key: RUN_MIGRATIONS_ON_START
+        value: "false"
+      - key: INCIDENT_JOURNAL_ENABLED
+        value: "false"
+      - key: TRUST_CADDY_CLIENT_IP
+        value: "false"
+      - key: CONTACT_RATE_LIMIT_PER_MINUTE
+        value: "60"
+      - key: ALLOWED_ORIGINS
+        value: https://am-woodworks-web.onrender.com
+      # Render cannot derive a second logical DB's URL from a DB owned by ANOTHER Blueprint.
+      # Provide the private URL in the initial Blueprint prompt; do not commit credentials.
+      - key: DATABASE_URL
+        sync: false

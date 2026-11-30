@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Catalog from '../components/Catalog';
+---
+<Base title="Products for Sale" description="Explore furniture and handcrafted wood pieces currently available from AM Woodworks.">
+  <section class="inner-hero catalog-heading container"><p class="eyebrow dark">THE CURRENT COLLECTION</p><h1>Available<br/><em>pieces.</em></h1><p>Individually crafted objects and furniture, available as each piece is completed. Explore by wood, category, or price.</p></section>
+  <section class="container catalog-wrap"><Catalog client:load status="available" /></section>
+</Base>

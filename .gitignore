@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+**/bin/
+**/obj/
+.coverage/
+*.user
+*.suo
+.DS_Store
+__pycache__/
+*.py[cod]

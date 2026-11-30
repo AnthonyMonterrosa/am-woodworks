@@ -1,0 +1,48 @@
+---
+import Nav from '../components/Nav';
+import { site } from '../config/site';
+import '../styles/global.css';
+const { title = site.name, description = site.description } = Astro.props;
+const year = new Date().getUTCFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#241d19" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title === site.name ? title : `${title} | ${site.name}`}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header><Nav client:load /></header>
+    <main id="main"><slot /></main>
+    <footer class="footer">
+      <div class="container footer-main">
+        <div>
+          <span class="footer-overline">AM WOODWORKS</span>
+          <h2>Custom woodwork.<br /><em>Built for everyday use.</em></h2>
+          <p>Furniture, cutting boards, and other wood products.</p>
+        </div>
+        <div class="footer-links">
+          <p>EXPLORE</p>
+          <a href="/products-for-sale/">Products for Sale</a>
+          <a href="/previous-products/">Previous Products</a>
+          <a href="/contact/">Contact Us</a>
+        </div>
+        <div class="footer-links">
+          <p>CONTACT</p>
+          {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <a href="/contact/">Send an inquiry</a>}
+          {site.phone && <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a>}
+          {site.mailingAddress && <span>{site.mailingAddress}</span>}
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© {year} AM Woodworks. All rights reserved.</span>
+        <span>Furniture and custom woodworking.</span>
+      </div>
+    </footer>
+  </body>
+</html>
