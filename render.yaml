@@ -1,24 +1,24 @@
-# Deploy SECOND, after the Pocket Shop Blueprint and CREATE DATABASE amwoodworks;
-# Own frontend + own ASP.NET Core API, with a DISTINCT LOGICAL DB on the shared pocket-shop-db
-# Render PostgreSQL INSTANCE. This Blueprint intentionally DOES NOT create a database instance.
-# At first deploy, set DATABASE_URL to the Pocket Shop DB's INTERNAL connection URL, replacing
-# only its final /pocketshop path with /amwoodworks. Keep this secret out of Git.
-# See DEPLOY_GITHUB_RENDER.md. The shared database resource is managed ONLY by Pocket Shop.
+# AM Woodworks frontend and API.
+# Uses the AMWoodworks logical database on the shared
+# Render PostgreSQL instance.
+
 services:
   - type: web
     name: am-woodworks-web
     runtime: static
+    domains:
+      - am-woodworks.com
     buildCommand: npm ci --no-audit --no-fund && npm run build
     staticPublishPath: ./dist
     envVars:
       - key: NODE_VERSION
         value: "24"
       - key: PUBLIC_SITE_URL
-        value: https://am-woodworks-web.onrender.com
+        value: https://am-woodworks.com
       - key: PUBLIC_API_BASE_URL
-        value: https://am-woodworks-api.onrender.com
+        value: https://api.am-woodworks.com
       - key: PUBLIC_CONTACT_EMAIL
-        value: ""
+        value: contact@am-woodworks.com
       - key: PUBLIC_CONTACT_PHONE
         value: ""
       - key: PUBLIC_MAILING_ADDRESS
@@ -40,6 +40,8 @@ services:
   - type: web
     name: am-woodworks-api
     runtime: docker
+    domains:
+      - api.am-woodworks.com
     plan: 0.5c-512mb
     region: ohio
     numInstances: 1
@@ -63,8 +65,6 @@ services:
       - key: CONTACT_RATE_LIMIT_PER_MINUTE
         value: "60"
       - key: ALLOWED_ORIGINS
-        value: https://am-woodworks-web.onrender.com
-      # Render cannot derive a second logical DB's URL from a DB owned by ANOTHER Blueprint.
-      # Provide the private URL in the initial Blueprint prompt; do not commit credentials.
+        value: https://am-woodworks-web.onrender.com,https://am-woodworks.com,https://www.am-woodworks.com
       - key: DATABASE_URL
         sync: false
