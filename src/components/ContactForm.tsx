@@ -75,7 +75,7 @@ export default function ContactForm() {
     <form className="contact-form" onSubmit={submit} onChange={() => { if (state === 'sent') setState('idle'); }} encType="multipart/form-data" aria-label="Contact AM Woodworks">
       <div className="form-intro">
         <span className="eyebrow dark">SEND AN INQUIRY</span>
-        <h2>Tell us about what you have in mind.</h2>
+        <h2>Tell us about what you have in mind</h2>
         <p>Only your name, one way to reach you, and a message are required.</p>
       </div>
       {selectedProduct && <div className="field"><label htmlFor="product-interest">Piece you're interested in <span className="optional">(optional)</span></label><input id="product-interest" name="productInterest" value={selectedProduct} readOnly /></div>}

@@ -46,7 +46,7 @@ export default function HeroCarousel() {
     if (event.key === 'End') { event.preventDefault(); show(count - 1); }
   }
 
-  return <section aria-label="Featured woodworking design studies" className="hero-carousel">
+  return <section aria-label="Featured woodworking" className="hero-carousel">
     <div className="carousel-viewport" role="region" aria-roledescription="carousel" aria-label="Featured work"
       tabIndex={0} onKeyDown={onKeyDown} onPointerDown={down} onPointerMove={drag}
       onPointerUp={end} onPointerCancel={end}>
@@ -57,7 +57,6 @@ export default function HeroCarousel() {
           <img className="slide-image" src={slide.image} alt={slide.alt} draggable={false} loading={i === 0 ? 'eager' : 'lazy'} />
           <div className="slide-shade" aria-hidden="true" />
           <div className="container slide-content">
-            <p className="hero-eyebrow"><span className="hairline" />{slide.eyebrow}</p>
             <h1>{slide.title.split('\n').map((line, lineIndex) => <span key={lineIndex}>{line}<br /></span>)}</h1>
             <p className="hero-description">{slide.caption}</p>
             <a className="hero-link" tabIndex={i === index ? 0 : -1} href={slide.href}>{slide.link} <ArrowRight size={19} aria-hidden="true" /></a>

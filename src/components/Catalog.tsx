@@ -146,14 +146,13 @@ export default function Catalog({ status }: { status: CatalogStatus }) {
       <span><SlidersHorizontal size={16} aria-hidden="true" />{loading ? 'Loading pieces…' : `${data?.total ?? 0} ${data?.total === 1 ? 'piece' : 'pieces'}`}</span>
       {hasFilters && <button type="button" onClick={reset}>Clear filters <RotateCcw size={15} aria-hidden="true" /></button>}
     </div>
-    {error ? <div className="catalog-empty" role="alert"><h2>We couldn't load the collection.</h2><p>{error}</p><button className="button-secondary" type="button" onClick={() => setRevision(n => n + 1)}>Try again <RefreshCw size={16}/></button></div> : null}
+    {error ? <div className="catalog-empty" role="alert"><h2>We couldn't load the collection</h2><p>{error}</p><button className="button-secondary" type="button" onClick={() => setRevision(n => n + 1)}>Try again <RefreshCw size={16}/></button></div> : null}
     {!error && loading && !data ? <div className="catalog-loading" role="status">Loading the collection…</div> : null}
     {!error && data && data.items.length === 0 && !loading ? <div className="catalog-empty">
-      <span className="eyebrow dark">NOTHING HERE JUST YET</span>
-      <h2>{hasFilters ? 'No pieces match your search.' : status === 'available' ? 'New work is on its way.' : 'The archive is growing.'}</h2>
+      <h2>{hasFilters ? 'No pieces match your search' : status === 'available' ? 'New one-off pieces are on the way' : 'The archive is growing'}</h2>
       <p>{hasFilters ? 'Try a different search or clear your filters.' : status === 'available'
-        ? 'New pieces will appear here as they are completed. Reach out to discuss a custom commission.'
-        : 'Sold and completed pieces will appear here as the collection develops.'}</p>
+        ? 'Unique one-off pieces appear here as they are completed. Browse our made-to-order products or reach out to discuss a custom commission.'
+        : 'Sold and completed one-off pieces will appear here as the collection develops.'}</p>
       {hasFilters ? <button type="button" className="button-secondary" onClick={reset}>Clear filters <ArrowRight size={17}/></button>
         : <a className="button-secondary" href="/contact/">Discuss custom work <ArrowRight size={17}/></a>}
     </div> : null}

@@ -29,6 +29,11 @@ services:
       TRUST_CADDY_CLIENT_IP: "true"
       RUN_MIGRATIONS_ON_START: "true"
       INCIDENT_JOURNAL_ENABLED: "false"
+      STOREFRONT_URL: ${STOREFRONT_URL:-http://localhost:8088}
+      COMMERCE_ENABLED: ${COMMERCE_ENABLED:-false}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_SHIPPING_RATE_ID: ${STRIPE_SHIPPING_RATE_ID:-}
       ConnectionStrings__Contacts: "Host=db;Port=5432;Database=${POSTGRES_DB:-amwoodworks};Username=${POSTGRES_USER:-amwoodworks};Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
     expose:
       - "8080"

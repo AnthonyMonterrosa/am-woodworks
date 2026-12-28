@@ -1,0 +1,145 @@
+[
+  {
+    "id": "solid-wood-phone-valet-tray",
+    "name": "Solid Wood Phone Valet Tray",
+    "fullTitle": "Solid Wood Phone Valet Tray with Charging Cable Slot, Optional Engraving",
+    "category": "Desk & Nightstand",
+    "basePriceCents": 3199,
+    "published": false,
+    "taxCode": null,
+    "summary": "Solid hardwood phone tray with an integrated charging cable notch, rounded interior edges, and optional laser engraving.",
+    "description": "A solid hardwood phone tray designed for everyday use to hold your phone and give it an aesthetic place to go.\n\nThe integrated charging cable notch allows your phone to charge while resting flat inside the tray. Rounded interior edges make it easy to pick up your phone from any side, and the four rubber feet help grip and protect the surface underneath.\n\nOptional laser engraving allows you to add a name, initials, or personal message directly into the wood. Custom images are possible and can be done with custom orders.\n\nAvailable in standard and extra long sizes to accommodate different phones and cases.\n\nEach tray is individually made, sanded, and finished. Wood grain and color naturally vary between pieces. Depth of the pocket is 10mm and thickness of the bottom is at least 6mm but may be slightly thicker.",
+    "madeToOrderNote": "Made to order in solid hardwood. Each tray is individually milled, sanded, and finished.",
+    "specifications": [
+      { "label": "Standard outer size", "value": "228 mm × 128 mm × 16 mm (9.0\" × 5.0\" × 5/8\")" },
+      { "label": "Extra long outer size", "value": "268 mm × 128 mm × 16 mm (10.6\" × 5.0\" × 5/8\")" },
+      { "label": "Interior pocket depth", "value": "10 mm (3/8\") with rounded interior edges" },
+      { "label": "Bottom thickness", "value": "At least 6 mm (1/4\")" },
+      { "label": "Underside", "value": "Four rubber feet to grip and protect surfaces" },
+      { "label": "Shipping", "value": "Free US shipping included" },
+      { "label": "Custom artwork", "value": "Custom engraved images available through custom orders" }
+    ],
+    "media": [
+      {
+        "src": "/products/phone-valet-tray-nightstand.webp",
+        "width": 1152,
+        "height": 864,
+        "alt": "Solid wood phone valet tray on a nightstand holding a charging phone and gold ring",
+        "label": "Nightstand lifestyle view"
+      },
+      {
+        "src": "/products/phone-valet-tray-tabletop.webp",
+        "width": 1152,
+        "height": 864,
+        "alt": "Solid wood phone valet tray on a tabletop beside a phone and brass keys",
+        "label": "Tabletop view"
+      },
+      {
+        "src": "/products/phone-valet-tray-top-leilani.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Overhead view of solid wood phone valet tray showing rounded interior pocket and custom engraving",
+        "label": "Overhead pocket detail"
+      },
+      {
+        "src": "/products/phone-valet-tray-angle-anthony.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Angled front view of solid wood phone valet tray showing the integrated charging cable notch",
+        "label": "Charging cable notch"
+      },
+      {
+        "src": "/products/phone-valet-tray-side-engraving.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Overhead view of solid wood phone valet tray with custom laser engraving along the side rail",
+        "label": "Side laser engraving"
+      },
+      {
+        "src": "/products/phone-valet-tray-bottom-feet.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Underside of solid wood phone valet tray showing four protective black rubber feet",
+        "label": "Underside rubber feet"
+      }
+    ],
+    "engraving": {
+      "optionId": "engraving",
+      "valueId": "custom-text",
+      "maxLength": 80,
+      "placeholder": "Enter a name, initials, or personal message",
+      "helperText": "Optional laser engraving directly into the wood. Custom images are available through Contact Us."
+    },
+    "options": [
+      {
+        "id": "size",
+        "label": "Size",
+        "values": [
+          {
+            "id": "228mm",
+            "label": "Standard — 228 mm (9.0\" × 5.0\")",
+            "priceDeltaCents": 0
+          },
+          {
+            "id": "268mm",
+            "label": "Extra Long — 268 mm (10.6\" × 5.0\")",
+            "priceDeltaCents": 800
+          }
+        ]
+      },
+      {
+        "id": "wood",
+        "label": "Wood Species",
+        "values": [
+          {
+            "id": "cherry",
+            "label": "Cherry",
+            "swatch": "#9c5636",
+            "priceDeltaCents": 0
+          },
+          {
+            "id": "maple",
+            "label": "Maple",
+            "swatch": "#e1d1b3",
+            "priceDeltaCents": 0
+          },
+          {
+            "id": "walnut",
+            "label": "Walnut",
+            "swatch": "#593d2b",
+            "priceDeltaCents": 400
+          },
+          {
+            "id": "ebonized-white-oak",
+            "label": "Ebonized White Oak",
+            "swatch": "#2b2724",
+            "priceDeltaCents": 400
+          },
+          {
+            "id": "ambrosia-maple",
+            "label": "Ambrosia Maple",
+            "swatch": "#c6b296",
+            "priceDeltaCents": 400
+          }
+        ]
+      },
+      {
+        "id": "engraving",
+        "label": "Laser Engraving",
+        "values": [
+          {
+            "id": "none",
+            "label": "No engraving",
+            "priceDeltaCents": 0
+          },
+          {
+            "id": "custom-text",
+            "label": "Custom laser engraving",
+            "priceDeltaCents": 800,
+            "requiresText": true
+          }
+        ]
+      }
+    ]
+  }
+]

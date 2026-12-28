@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductConfigurator from '../../components/ProductConfigurator';
+import { storeProducts, type StoreProduct } from '../../lib/commerce';
+
+export function getStaticPaths() {
+  return storeProducts.map(product => ({
+    params: { id: product.id },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props as { product: StoreProduct };
+---
+<Base title={product.name} description={product.summary}>
+  <section class="container pdp-wrap">
+    <ProductConfigurator client:load product={product} />
+  </section>
+</Base>

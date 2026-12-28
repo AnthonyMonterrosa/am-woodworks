@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoreCatalog from '../../components/StoreCatalog';
+---
+<Base title="Products" description="Made-to-order solid hardwood goods by AM Woodworks with free US shipping. Configure size, wood species, and optional laser engraving.">
+  <section class="inner-hero catalog-heading container">
+    <h1>Made-to-order<br/><em>products</em></h1>
+    <p>Repeatable solid hardwood designs milled, sanded, and finished to order in your choice of wood species, size, and optional laser engraving — with free US shipping on every order.</p>
+  </section>
+  <section class="container catalog-wrap"><StoreCatalog client:load /></section>
+</Base>

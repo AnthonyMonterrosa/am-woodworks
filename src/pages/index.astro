@@ -1,21 +1,81 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroCarousel from '../components/HeroCarousel';
+import { money, storeProducts } from '../lib/commerce';
+
+const featured = storeProducts[0];
+const woodGroup = featured?.options.find(option => option.id === 'wood');
 ---
-<Base title="AM Woodworks" description="AM Woodworks designs and produces furniture and wood products, including custom projects and items available for sale.">
+<Base title="AM Woodworks" description="AM Woodworks designs and produces made-to-order hardwood goods with free US shipping, one-off pieces for sale, and custom furniture.">
   <HeroCarousel client:load />
-  <div class="study-note"><span class="container">Featured visuals are design-study renderings. Finished-work photographs can be added as your portfolio grows.</span></div>
   <section class="home-intro container">
-    <div><span class="eyebrow">OUR WORK</span><h2>Furniture and woodwork,<br/><em>made with care.</em></h2></div>
-    <div class="home-intro-copy"><p>AM Woodworks designs and builds furniture and smaller wood products with attention to material selection, joinery, and finishing. Browse the work or contact us to discuss a custom project.</p><a class="text-link" href="/contact/">Discuss a project <span aria-hidden="true">↗</span></a></div>
+    <div><h2>Furniture and woodwork,<br/><em>made with care</em></h2></div>
+    <div class="home-intro-copy">
+      <p>AM Woodworks makes repeatable solid-wood designs made to order with free US shipping alongside one-off furniture and commissioned pieces. Order directly from the product catalog, explore unique one-offs, or contact us about a custom build.</p>
+      <div class="home-intro-actions">
+        <a class="text-link" href="/products/">Browse products <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/contact/">Discuss a project <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
   </section>
+
+  {featured && (
+    <section class="home-featured container" aria-label="Featured made-to-order product">
+      <article class="featured-card">
+        <a class="featured-media" href={`/products/${featured.id}/`}>
+          <img
+            src={featured.media[0].src}
+            alt={featured.media[0].alt}
+            width={featured.media[0].width}
+            height={featured.media[0].height}
+            loading="lazy"
+          />
+        </a>
+        <div class="featured-body">
+          <div class="featured-meta">
+            <span>{featured.category}</span>
+            <span class="separator-dot" />
+            <span>Made to order</span>
+            <span class="separator-dot" />
+            <span class="featured-meta-free">Free US shipping</span>
+          </div>
+          <h3><a href={`/products/${featured.id}/`}>{featured.name}</a></h3>
+          <p>{featured.summary}</p>
+          {woodGroup && (
+            <div class="featured-woods" aria-label="Available wood species">
+              {woodGroup.values.map(wood => (
+                <span class="wood-chip">
+                  {wood.swatch && <span class="wood-dot" style={`background-color:${wood.swatch}`} aria-hidden="true" />}
+                  {wood.label}
+                </span>
+              ))}
+            </div>
+          )}
+          <div class="featured-footer">
+            <div class="featured-price-block">
+              <strong class="featured-price">From {money(featured.basePriceCents)}</strong>
+              <span class="free-shipping-badge">Free US shipping</span>
+            </div>
+            <a class="button-secondary" href={`/products/${featured.id}/`}>Configure &amp; order <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
+  )}
+
   <section class="home-paths">
-    <div class="container path-grid">
+    <div class="container path-grid path-grid-three">
+      <a href="/products/" class="path-card">
+        <strong>Products<br/>made to order</strong>
+        <small>Free US shipping · Size, hardwood &amp; engraving <span aria-hidden="true">↗</span></small>
+      </a>
       <a href="/products-for-sale/" class="path-card">
-        <span>01 / AVAILABLE WORK</span><strong>Products<br/>for sale.</strong><small>Browse pieces currently available <span aria-hidden="true">↗</span></small>
+        <strong>One-offs<br/>for sale</strong>
+        <small>Browse unique pieces currently available <span aria-hidden="true">↗</span></small>
       </a>
       <a href="/previous-products/" class="path-card">
-        <span>02 / PREVIOUS WORK</span><strong>Completed<br/>projects.</strong><small>View past projects and sold pieces <span aria-hidden="true">↗</span></small>
+        <strong>Previous<br/>work</strong>
+        <small>View completed projects and sold pieces <span aria-hidden="true">↗</span></small>
       </a>
     </div>
   </section>

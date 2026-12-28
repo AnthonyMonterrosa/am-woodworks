@@ -64,7 +64,17 @@ services:
         value: "false"
       - key: CONTACT_RATE_LIMIT_PER_MINUTE
         value: "60"
+      - key: STOREFRONT_URL
+        value: https://am-woodworks.com
       - key: ALLOWED_ORIGINS
         value: https://am-woodworks-web.onrender.com,https://am-woodworks.com,https://www.am-woodworks.com
       - key: DATABASE_URL
+        sync: false
+      - key: COMMERCE_ENABLED
+        value: "false"
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_SHIPPING_RATE_ID
         sync: false

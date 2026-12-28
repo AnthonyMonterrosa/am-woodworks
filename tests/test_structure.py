@@ -1,5 +1,5 @@
+import json
 from pathlib import Path
-import re
 import unittest
 
 import yaml
@@ -24,8 +24,12 @@ class RepoStructureTests(unittest.TestCase):
         # The other Blueprint owns the single Postgres instance.
         self.assertNotIn('databases', blueprint)
         api = services['am-woodworks-api']
-        dbvar = next(variable for variable in api['envVars'] if variable['key'] == 'DATABASE_URL')
-        self.assertEqual(dbvar, {'key': 'DATABASE_URL', 'sync': False})
+        env = {variable['key']: variable for variable in api['envVars']}
+        self.assertEqual(env['DATABASE_URL'], {'key': 'DATABASE_URL', 'sync': False})
+        self.assertEqual(env['STOREFRONT_URL'], {'key': 'STOREFRONT_URL', 'value': 'https://am-woodworks.com'})
+        self.assertEqual(env['COMMERCE_ENABLED'], {'key': 'COMMERCE_ENABLED', 'value': 'false'})
+        for secret_key in ('STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'STRIPE_SHIPPING_RATE_ID'):
+            self.assertEqual(env[secret_key], {'key': secret_key, 'sync': False})
         self.assertIn('CREATE DATABASE amwoodworks;', (ROOT / 'DEPLOY_GITHUB_RENDER.md').read_text())
 
     def test_local_compose_separate_ports(self):
@@ -46,8 +50,17 @@ class RepoStructureTests(unittest.TestCase):
         self.assertIn('productInterest', form)
 
     def test_requested_routes(self):
-        for name in ('index', 'contact', 'previous-products', 'products-for-sale'):
-            self.assertTrue((ROOT / 'src/pages' / f'{name}.astro').is_file())
+        for rel in (
+            'index.astro',
+            'contact.astro',
+            'previous-products.astro',
+            'products-for-sale.astro',
+            'cart.astro',
+            'products/index.astro',
+            'products/[id].astro',
+            'checkout/success.astro',
+        ):
+            self.assertTrue((ROOT / 'src/pages' / rel).is_file(), f'Missing route {rel}')
 
     def test_carousel_interactions(self):
         code = (ROOT / 'src/components/HeroCarousel.tsx').read_text()
@@ -60,11 +73,50 @@ class RepoStructureTests(unittest.TestCase):
         self.assertIn('CREATE TABLE products', migration)
         self.assertIn('CREATE TRIGGER tr_amw_catalog_changed', migration)
         self.assertIn('pg_notify', migration)
+        orders_migration = (ROOT / 'server/AmWoodworks.Api/Migrations/202612270001_CreateStoreOrders.cs').read_text()
+        self.assertIn('CREATE TABLE IF NOT EXISTS orders', orders_migration)
+        self.assertIn('CREATE TABLE IF NOT EXISTS stripe_events', orders_migration)
         api = (ROOT / 'server/AmWoodworks.Api/Program.cs').read_text()
-        self.assertIn('app.MapHub<CatalogHub>', api)
-        self.assertIn('app.MapGet("/api/products"', api)
-        self.assertIn('app.MapGet("/api/products/facets"', api)
-        self.assertIn('app.MapPost("/api/contact"', api)
+        for snippet in (
+            'app.MapHub<CatalogHub>',
+            'app.MapGet("/api/products"',
+            'app.MapGet("/api/products/facets"',
+            'app.MapPost("/api/contact"',
+            'app.MapPost("/api/checkout"',
+            'app.MapGet("/api/orders/session/{sessionId}"',
+            'app.MapPost("/api/stripe/webhook"',
+            '["automatic_tax[enabled]"] = "true"',
+            'tax_behavior',
+            'tax_code',
+        ):
+            self.assertIn(snippet, api)
+
+    def test_store_catalog_sync_and_phone_valet_tray(self):
+        frontend_raw = (ROOT / 'src/data/store-products.json').read_text()
+        backend_raw = (ROOT / 'server/AmWoodworks.Api/store-products.json').read_text()
+        self.assertEqual(frontend_raw, backend_raw, 'Frontend and API store-products.json must stay identical')
+        products = json.loads(frontend_raw)
+        self.assertEqual(len(products), 1)
+        tray = products[0]
+        self.assertEqual(tray['id'], 'solid-wood-phone-valet-tray')
+        self.assertEqual(tray['basePriceCents'], 3199)
+        self.assertIs(tray['published'], False)
+        options = {opt['id']: {v['id']: v for v in opt['values']} for opt in tray['options']}
+        self.assertEqual(options['size']['228mm']['priceDeltaCents'], 0)
+        self.assertEqual(options['size']['268mm']['priceDeltaCents'], 800)
+        self.assertEqual(options['wood']['cherry']['priceDeltaCents'], 0)
+        self.assertEqual(options['wood']['maple']['priceDeltaCents'], 0)
+        self.assertEqual(options['wood']['walnut']['priceDeltaCents'], 400)
+        self.assertEqual(options['wood']['ebonized-white-oak']['priceDeltaCents'], 400)
+        self.assertEqual(options['wood']['ambrosia-maple']['priceDeltaCents'], 400)
+        self.assertEqual(options['engraving']['none']['priceDeltaCents'], 0)
+        self.assertEqual(options['engraving']['custom-text']['priceDeltaCents'], 800)
+        self.assertTrue(options['engraving']['custom-text'].get('requiresText'))
+        self.assertEqual(len(tray['media']), 6)
+        for media in tray['media']:
+            img = ROOT / 'public' / media['src'].lstrip('/')
+            self.assertTrue(img.is_file(), f'Missing product photo {img}')
+            self.assertGreater(img.stat().st_size, 10_000)
 
     def test_images_locally_present(self):
         for basename in ('walnut-table-study.webp', 'walnut-monitor-stand-study.webp', 'end-grain-board-study.webp'):

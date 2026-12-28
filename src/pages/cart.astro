@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import CartView from '../components/CartView';
+---
+<Base title="Cart" description="Review your configured AM Woodworks items with free US shipping and proceed to Stripe Checkout.">
+  <section class="inner-hero catalog-heading container">
+    <h1>Your<br/><em>cart</em></h1>
+    <p>Review your wood species, sizing, and engraving details. Free US shipping is included; local sales tax is calculated automatically at Stripe Checkout.</p>
+  </section>
+  <section class="container catalog-wrap"><CartView client:load /></section>
+</Base>
