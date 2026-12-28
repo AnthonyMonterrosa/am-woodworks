@@ -103,7 +103,7 @@ class RepoStructureTests(unittest.TestCase):
         self.assertIs(tray['published'], False)
         options = {opt['id']: {v['id']: v for v in opt['values']} for opt in tray['options']}
         self.assertEqual(options['size']['228mm']['priceDeltaCents'], 0)
-        self.assertEqual(options['size']['268mm']['priceDeltaCents'], 800)
+        self.assertEqual(options['size']['268mm']['priceDeltaCents'], 400)
         self.assertEqual(options['wood']['cherry']['priceDeltaCents'], 0)
         self.assertEqual(options['wood']['maple']['priceDeltaCents'], 0)
         self.assertEqual(options['wood']['walnut']['priceDeltaCents'], 400)

@@ -17,7 +17,7 @@ public sealed class StoreCommerceTests
         [
             new StoreOption("size", "Size", [
                 new StoreOptionValue("228mm", "Standard — 228 mm (9.0\" × 5.0\")", 0),
-                new StoreOptionValue("268mm", "Extra Long — 268 mm (10.6\" × 5.0\")", 800),
+                new StoreOptionValue("268mm", "Extra Long — 268 mm (10.6\" × 5.0\")", 400),
             ]),
             new StoreOption("wood", "Wood Species", [
                 new StoreOptionValue("cherry", "Cherry", 0),
@@ -35,10 +35,10 @@ public sealed class StoreCommerceTests
     [Theory]
     [InlineData("228mm", "cherry", "none", null, 3199)]
     [InlineData("228mm", "walnut", "none", null, 3599)]
-    [InlineData("268mm", "maple", "none", null, 3999)]
-    [InlineData("268mm", "ebonized-white-oak", "none", null, 4399)]
+    [InlineData("268mm", "maple", "none", null, 3599)]
+    [InlineData("268mm", "ebonized-white-oak", "none", null, 3999)]
     [InlineData("228mm", "cherry", "custom-text", "Hannah", 3999)]
-    [InlineData("268mm", "ambrosia-maple", "custom-text", "Love, Mom and Dad", 5199)]
+    [InlineData("268mm", "ambrosia-maple", "custom-text", "Love, Mom and Dad", 4799)]
     public void ComputesExactUnitPricesAndIncludesEngravingLabel(
         string size, string wood, string engraving, string? text, int expectedUnitCents)
     {

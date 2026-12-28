@@ -56,8 +56,8 @@ describe('AM Woodworks public UI', () => {
     const base = defaultSelection(tray);
     expect(priceSelection(tray, base).cents).toBe(3199);
     expect(priceSelection(tray, { size: '228mm', wood: 'walnut', engraving: 'none' }).cents).toBe(3599);
-    expect(priceSelection(tray, { size: '268mm', wood: 'maple', engraving: 'none' }).cents).toBe(3999);
-    expect(priceSelection(tray, { size: '268mm', wood: 'ebonized-white-oak', engraving: 'none' }).cents).toBe(4399);
+    expect(priceSelection(tray, { size: '268mm', wood: 'maple', engraving: 'none' }).cents).toBe(3599);
+    expect(priceSelection(tray, { size: '268mm', wood: 'ebonized-white-oak', engraving: 'none' }).cents).toBe(3999);
     expect(() =>
       priceSelection(tray, { size: '268mm', wood: 'walnut', engraving: 'custom-text' }, ''),
     ).toThrow(/engraved/i);
@@ -66,12 +66,12 @@ describe('AM Woodworks public UI', () => {
       { size: '268mm', wood: 'walnut', engraving: 'custom-text' },
       'Hannah',
     );
-    expect(engraved.cents).toBe(5199);
+    expect(engraved.cents).toBe(4799);
     expect(engraved.labels).toContain('Engraving Text: "Hannah"');
 
     let cart = addLine([], tray, base, 1);
     cart = addLine(cart, tray, { size: '268mm', wood: 'walnut', engraving: 'custom-text' }, 2, 'Hannah');
     expect(cart).toHaveLength(2);
-    expect(cartTotal(cart)).toBe(3199 + 5199 * 2);
+    expect(cartTotal(cart)).toBe(3199 + 4799 * 2);
   });
 });
